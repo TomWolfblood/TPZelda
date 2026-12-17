@@ -1,7 +1,8 @@
 package objet;
 
+import exception.ZeldaException;
 import personnage.Personnage;
 
 public interface Objet{
-    Object estUtiliseSur(Personnage personnage);
+    void estUtiliseSur(Personnage personnage) throws ZeldaException;
 }

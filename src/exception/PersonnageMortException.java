@@ -1,8 +1,11 @@
 package exception;
 
-public class PersonnageMortException extends Exception {
+import personnage.Personnage;
 
-    public PersonnageMortException(String message) {
-        super(message);
+public class PersonnageMortException extends ZeldaException {
+    private Personnage leMort;
+    public PersonnageMortException(Personnage p) {
+        super(p.getNom() + "est mort");
+        leMort = p;
     }
 }
