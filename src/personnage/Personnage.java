@@ -19,11 +19,11 @@ public class Personnage {
         return nom;
     }
 
-    void gagnerVie(int v){
+    public void gagnerVie(int v){
         vie += v;
     }
 
-    void perdreVie(int v){
+    public void perdreVie(int v){
         vie -= v;
     }
 
