@@ -19,6 +19,10 @@ public class Personnage {
         return nom;
     }
 
+    public int getVie() {
+        return vie;
+    }
+
     public void gagnerVie(int v){
         vie += v;
     }
