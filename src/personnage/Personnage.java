@@ -31,16 +31,16 @@ public class Personnage {
         vie -= v;
     }
 
-    void Prendre(Objet objet) throws PersonnageMortException{
+    public void prendre(Objet objet) throws ZeldaException{
         if (vie <= 0) throw new PersonnageMortException(this);
         sac.add(objet);
     }
 
-    void PoserObjet(Objet objet){
+    public void poser(Objet objet){
         sac.remove(objet);
     }
 
-    public void SaisirObjet(Objet objet) throws ZeldaException{
+    public void saisir(Objet objet) throws ZeldaException{
         if (vie <= 0) throw new PersonnageMortException(this);
         if(!sac.contains(objet)) throw new ZeldaException("T'as pas l'objet pelo");
         if (objetTenu == null){
@@ -59,6 +59,10 @@ public class Personnage {
 
     @Override
     public String toString() {
-        return "Personnage [nom=" + nom + ", vie=" + vie + ", objetTenu=" + objetTenu.toString() + "]";
+        if (objetTenu == null) {
+            return "Personnage [nom=" + nom + ", vie=" + vie + ", objetTenu=" + "null]";
+        }else {
+            return "Personnage [nom=" + nom + ", vie=" + vie + ", objetTenu=" + objetTenu.toString() + "]";
+        }
     }
 }

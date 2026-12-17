@@ -6,7 +6,11 @@ public class PersonnageMortException extends ZeldaException {
     private Personnage leMort;
 
     public PersonnageMortException(Personnage p) {
-        super("Le personnage " + p.getNom() + "est mort");
+        super(p.getNom() + "est mort");
         leMort = p;
+    }
+
+    public Personnage getLeMort() {
+        return leMort;
     }
 }
